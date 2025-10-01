@@ -5,30 +5,23 @@
 #include "diff.h"
 #include "sum.h"
 
-void menu() {
+int main() {
     int choice;
+    if (scanf("%d", &choice) != 1) {
+        printf("Данные некорректны\n");
+        return 1;
+    }
+
     int arr[100];
     int size = 0;
 
-    printf("что сделать\n");
-    scanf("%d", &choice);
-
-    printf("Введите массив:\n");
-    getchar();
-
-    char line[1000];
-    fgets(line, sizeof(line), stdin);
-
-    char *input = strtok(line, " \t\n");
-    while (input != NULL) {
-        sscanf(input, "%d", &arr[size]);
+    while (scanf("%d", &arr[size]) == 1) {
         size++;
-        input = strtok(NULL, " \t\n");
     }
 
     if (size == 0) {
         printf("Данные некорректны\n");
-        return;
+        return 1;
     }
 
     switch (choice) {
@@ -48,9 +41,7 @@ void menu() {
             printf("Данные некорректны\n");
             break;
     }
-}
 
-int main() {
-    menu();
     return 0;
 }
+
