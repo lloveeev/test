@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <string.h>
-#include "functions.h"
+#include "max.h"
+#include "min.h"
+#include "diff.h"
+#include "sum.h"
 
 void menu() {
     int choice;
@@ -16,11 +19,11 @@ void menu() {
     char line[1000];
     fgets(line, sizeof(line), stdin);
 
-    char *token = strtok(line, " \t\n");
-    while (token != NULL) {
-        sscanf(token, "%d", &arr[size]);
+    char *input = strtok(line, " \t\n");
+    while (input != NULL) {
+        sscanf(input, "%d", &arr[size]);
         size++;
-        token = strtok(NULL, " \t\n");
+        input = strtok(NULL, " \t\n");
     }
 
     if (size == 0) {

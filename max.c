@@ -1,4 +1,4 @@
-#include "functions.h"
+#include "max.h"
 
 int max(const int arr[], int size) {
     int max = arr[0];

@@ -1,22 +1,21 @@
 CC = gcc
-HEADERS = functions.h
 
 all: menu
 
 menu: menu.o max.o min.o diff.o sum.o
 	$(CC) menu.o max.o min.o diff.o sum.o -o menu
 
-menu.o: menu.c $(HEADERS)
+menu.o: menu.c max.h min.h diff.h sum.h
 	$(CC) -c menu.c
 
-max.o: max.c $(HEADERS)
+max.o: max.c max.h
 	$(CC) -c max.c
 
-min.o: min.c $(HEADERS)
+min.o: min.c min.h
 	$(CC) -c min.c
 
-diff.o: diff.c $(HEADERS)
+diff.o: diff.c diff.h max.h min.h
 	$(CC) -c diff.c
 
-sum.o: sum.c $(HEADERS)
+sum.o: sum.c sum.h
 	$(CC) -c sum.c

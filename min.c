@@ -1,4 +1,4 @@
-#include "functions.h"
+#include "min.h"
 
 int min(const int arr[], int size) {
     int min = arr[0];

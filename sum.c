@@ -1,4 +1,4 @@
-#include "functions.h"
+#include "sum.h"
 
 int sum(const int arr[], int size) {
     int min_index = 0;
